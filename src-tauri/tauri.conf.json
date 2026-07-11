@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "mmd-viewer",
+  "version": "0.1.0",
+  "identifier": "com.brki.mmdviewer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "mmd-viewer",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 420,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "View large Mermaid diagrams",
+    "fileAssociations": [
+      {
+        "ext": ["mmd", "mermaid"],
+        "name": "Mermaid Diagram",
+        "role": "Viewer",
+        "rank": "Default",
+        "mimeType": "text/plain",
+        "exportedType": {
+          "identifier": "com.brki.mmdviewer.diagram",
+          "conformsTo": ["public.plain-text"]
+        }
+      },
+      {
+        "ext": ["md"],
+        "contentTypes": ["net.daringfireball.markdown", "public.plain-text"],
+        "name": "Markdown Document",
+        "role": "Viewer",
+        "rank": "Alternate",
+        "mimeType": "text/markdown"
+      }
+    ]
+  }
+}

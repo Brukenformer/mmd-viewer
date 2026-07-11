@@ -1,0 +1,77 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+  color: #e7e9ec;
+  background: #111214;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button, summary { font: inherit; }
+button { color: inherit; }
+
+.app-shell { display: grid; grid-template-rows: 52px 1fr; width: 100%; height: 100%; }
+.app-shell.has-tabs { grid-template-rows: 52px 36px 1fr; }
+.toolbar {
+  display: flex; align-items: center; gap: 6px; padding: 0 12px;
+  background: rgba(31, 33, 37, .95); border-bottom: 1px solid #303237;
+  user-select: none; -webkit-app-region: drag;
+}
+.tauri .toolbar { padding-left: 84px; }
+.toolbar button, .toolbar details { -webkit-app-region: no-drag; }
+button, summary {
+  border: 0; border-radius: 7px; background: transparent; padding: 7px 10px;
+  cursor: default; list-style: none; transition: background .15s, opacity .15s;
+}
+button:hover:not(:disabled), summary:hover { background: #34373d; }
+button:active:not(:disabled) { background: #40434a; }
+button:disabled, .disabled { opacity: .35; pointer-events: none; }
+.primary { background: #7357e8; color: white; }
+.primary:hover:not(:disabled) { background: #8268ec; }
+.divider { width: 1px; height: 22px; margin: 0 4px; background: #3b3d42; }
+.file-name { min-width: 0; margin-left: auto; color: #92969e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.tab-bar {
+  display: flex; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 4px 8px 0;
+  background: #1b1c20; border-bottom: 1px solid #303237; scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab {
+  display: flex; align-items: center; min-width: 110px; max-width: 220px; height: 31px;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0; color: #8f939b;
+}
+.tab.active { background: #292b30; border-color: #393c42; color: #f0f1f3; }
+.tab-select { min-width: 0; flex: 1; padding: 6px 4px 6px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.tab-select:hover, .tab-close:hover { background: transparent !important; }
+.tab-close { flex: none; padding: 3px 8px 4px 5px; color: #777b83; font-size: 16px; }
+.tab:hover .tab-close, .tab.active .tab-close { color: #c7c9ce; }
+.export-menu { position: relative; }
+.export-menu summary::-webkit-details-marker { display: none; }
+.export-options {
+  position: absolute; z-index: 5; top: 38px; right: 0; min-width: 140px; padding: 5px;
+  background: #282a2f; border: 1px solid #3b3e44; border-radius: 9px; box-shadow: 0 12px 32px #0008;
+}
+.export-options button { display: block; width: 100%; text-align: left; }
+.workspace { position: relative; min-height: 0; background: #151619; }
+.viewer { width: 100%; height: 100%; outline: none; cursor: grab; }
+.viewer:active, .viewer.is-panning { cursor: grabbing; }
+.transform-wrapper { width: 100% !important; height: 100% !important; }
+.transform-content { width: max-content !important; height: max-content !important; }
+.svg-canvas { padding: 48px; border-radius: 6px; background: white; box-shadow: 0 12px 45px #0008; line-height: 0; }
+.svg-canvas svg { display: block; max-width: none !important; }
+.empty-state {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #a5a8af; text-align: center; user-select: none;
+}
+.mermaid-mark { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 14px; border-radius: 16px; background: #7357e8; color: white; font-size: 34px; font-weight: 700; box-shadow: 0 14px 40px #7357e844; }
+.empty-state h1 { margin: 0; color: #f1f2f4; font-size: 23px; letter-spacing: -.02em; }
+.empty-state p { margin: 8px 0 20px; }
+.empty-state .large { padding: 9px 18px; }
+.empty-state > span { margin-top: 10px; color: #676a72; font-size: 12px; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; background: #111214a8; backdrop-filter: blur(3px); color: #d2d4d8; }
+.error {
+  position: absolute; z-index: 4; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 16px;
+  max-width: min(620px, calc(100% - 32px)); padding: 10px 10px 10px 14px; transform: translateX(-50%);
+  border: 1px solid #773f48; border-radius: 10px; background: #462a2f; color: #ffdfe3; box-shadow: 0 12px 30px #0007;
+}
+.error button { padding: 2px 7px; font-size: 19px; }
